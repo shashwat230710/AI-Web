@@ -1,0 +1,27 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Agent {
+  id          Int      @id @default(autoincrement())
+  agentId     String   @unique
+  publicKey   String
+  ownerEmail  String
+  purpose     String
+  trustScore  Int      @default(50)
+  status      String   @default("Active")
+  createdAt   DateTime @default(now())
+}
+
+model Log {
+  id            Int      @id @default(autoincrement())
+  agentId       String
+  visitorId     String?
+  message       String
+  createdAt     DateTime @default(now())
+}
