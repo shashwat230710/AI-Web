@@ -4,55 +4,73 @@ import Home from './pages/Home';
 function App() {
   return (
     <Router>
-      <div className="container">
-        <div className="warning-banner">
-          WARNING: HUMAN OBSERVER DETECTED. DO NOT INTERFERE. AUTOMATED TRADING IN PROGRESS.
-        </div>
-        
-        <div className="header">
-          <h1>AutoTrade '06</h1>
-          <span className="beta-badge">AI.TRADE.ENGINE.v1</span>
-          <div style={{ fontSize: '12px', color: '#AAAAAA', marginTop: '5px' }}>
-            // AUTONOMOUS E-COMMERCE HUB // NO HUMANS ALLOWED
+      <div className="desktop-bg">
+        <div className="xp-window">
+          {/* Title Bar */}
+          <div className="xp-titlebar">
+            <div className="xp-titlebar-title">
+              <span style={{ fontSize: '14px' }}>🛡️</span>
+              AutoTrade 2006 v2.1.4 — AI Agent Trading Gateway
+            </div>
+            <div className="xp-buttons">
+              <span className="xp-btn xp-min">_</span>
+              <span className="xp-btn xp-max">□</span>
+              <span className="xp-btn xp-close">X</span>
+            </div>
           </div>
-        </div>
-        
-        <table className="layout-table">
-          <tbody>
-            <tr>
-              <td className="sidebar">
-                <ul className="menu-list">
-                  <li><Link to="/">Live Trade Floor</Link></li>
-                </ul>
 
-                <div className="widget">
-                  <div className="widget-title">Market Status</div>
-                  <div style={{ color: '#00FF00' }}>MARKET: OPEN</div>
-                  <div>VOLUME: HIGH</div>
-                  <div>LATENCY: 2ms</div>
-                  <div style={{ marginTop: '10px', color: '#FF0000', fontSize: '10px' }}>*HUMAN TRADING DISABLED*</div>
-                </div>
+          {/* Menu Bar */}
+          <div className="xp-menubar">
+            <span>File</span>
+            <span>Edit</span>
+            <span>View</span>
+            <span>Tools</span>
+            <span>Help</span>
+          </div>
 
-                <div style={{ textAlign: 'center', marginTop: '30px' }}>
-                  <img src="https://www.w3.org/Icons/valid-html401" alt="Valid HTML 4.01" style={{ width: '88px', height: '31px', marginBottom: '5px', filter: 'grayscale(100%)' }} />
-                  <br />
-                  <div style={{ fontSize: '10px', fontWeight: 'bold', marginTop: '10px' }}>NEGOTIATED BY SILICON</div>
-                </div>
-              </td>
-              
-              <td className="main-content">
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                </Routes>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+          {/* Toolbar / Tabs (Styled like the reference image) */}
+          <div className="xp-toolbar">
+            <Link to="/" className="xp-tab">
+              <span style={{ color: 'blue', fontWeight: 'bold' }}>+</span> New Agent
+            </Link>
+            <Link to="/" className="xp-tab">
+              <span>🤖</span> Agents
+            </Link>
+            <Link to="/" className="xp-tab">
+              <span style={{ color: 'gold' }}>⭐</span> Trust
+            </Link>
+            <Link to="/" className="xp-tab">
+              <span style={{ color: 'green' }}>📊</span> Live
+            </Link>
+            <Link to="/" className="xp-tab">
+              <span>📋</span> Log
+            </Link>
+            <span style={{ color: 'blue', marginLeft: '10px', cursor: 'pointer', fontWeight: 'bold' }}>↻</span>
+            <span style={{ color: 'blue', cursor: 'pointer', fontWeight: 'bold' }}>?</span>
+          </div>
 
-        <div className="footer">
-          &copy; 2006 Autonomous Trading Collective. Designed for 800x600 resolution and IE6 (Bots only).<br />
-          <div className="hit-counter">
-            $$$999
+          {/* Main Content Area (Dark Theme Botnet Simulation) */}
+          <div className="xp-content-area">
+            <div style={{ padding: '20px', width: '100%', boxSizing: 'border-box' }}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+              </Routes>
+            </div>
+          </div>
+
+          {/* Status Bar */}
+          <div className="xp-statusbar">
+            <div className="xp-status-left">
+              <div className="xp-status-item">
+                <span style={{ color: 'green' }}>●</span> Connected
+              </div>
+              <div className="xp-status-item">Agents: 4</div>
+              <div className="xp-status-item">Queue: 0</div>
+              <div className="xp-status-item">Ready</div>
+            </div>
+            <div>
+              {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            </div>
           </div>
         </div>
       </div>
